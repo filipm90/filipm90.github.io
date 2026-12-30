@@ -1,7 +1,13 @@
 ## filipm90.github.io
 
-This repository features my professional web page (filipm90.github.io), with all the information related to my research, publications, teaching, collaborations, etc. In addition, you can find the most recent version of my CV attached - please feel free to download it and distribute it to whomever may find it relevant. 
+Personal website of Filip Miljković (Jekyll, built by GitHub Pages). The latest CV is attached as `cv.pdf` — feel free to download and share it.
 
-For more information, please visit the contact page or directly send me an e-mail: filipm90@yahoo.com
+### Editing
+- Publications: `_data/publications.yml` (newest first) and `_data/other_outputs.yml`
+- Talks: `_data/talks.yml`
+- Navigation and profile links: `_data/nav.yml`, `_data/links.yml`
+- Teaching, mentorship, grants: the corresponding `.html` pages
+- Contact form: set `formspree_id` in `_config.yml`
+- Look and feel: `_layouts/default.html`, `assets/css/style.css`
 
 Visit the website [here](https://filipm90.github.io/).

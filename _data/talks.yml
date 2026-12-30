@@ -1,0 +1,13 @@
+# Selected talks, newest first. Seeded from the CV; NOT comprehensive — extend as needed.
+# Fields: date (YYYY-MM-DD), kind (Invited lecture | Oral presentation | Workshop), title, venue, note (optional, e.g. "Virtual").
+- { date: "2026-10-09", kind: "Invited lecture", title: "Machine Learning for ADME prediction: Insights from Industry", venue: "Universitas Indonesia, Depok City, Indonesia", note: "Virtual" }
+- { date: "2026-10-01", kind: "Invited lecture", title: "Introduction to QSPR and Machine Learning for Drug Discovery", venue: "Universitas Indonesia, Depok City, Indonesia", note: "Virtual" }
+- { date: "2026-05-20", kind: "Invited lecture", title: "Closing the Design-Make-Test-Analyze Loop: Interplay Between Experiments and Predictions Drives PROTACs Bioavailability", venue: "University of Gothenburg, Gothenburg, Sweden" }
+- { date: "2025-11-12", kind: "Invited lecture", title: "AI/ML Applications for ADME Prediction: Insights from Industry", venue: "Universitas Indonesia, Depok City, Indonesia", note: "Virtual" }
+- { date: "2025-05-27", kind: "Invited lecture", title: "Industrial Perspective on the Use of Machine Learning for ADME Predictions", venue: "Chalmers University of Technology, Gothenburg, Sweden" }
+- { date: "2025-03-25", kind: "Oral presentation", title: "Closing the Design–Make–Test–Analyze Loop: Interplay between Experiments and Predictions Drives PROTACs Bioavailability", venue: "ACS Spring 2025, Division of Chemical Information (Chemoinformatics in the Open Science Era), American Chemical Society", note: "In person" }
+- { date: "2024-10-13", kind: "Workshop", title: "Fragment- and Structure-Based Drug Design (9-hour workshop)", venue: "15th Swiss Course of Medicinal Chemistry, Leysin, Switzerland" }
+- { date: "2023-10-24", kind: "Oral presentation", title: "On Career and Beyond", venue: "b-it Alumni Lecture Series WS 2023/2024, University of Bonn, Germany", note: "Virtual" }
+- { date: "2023-08-13", kind: "Oral presentation", title: "Machine Learning Models for Predicting Human In Vivo PK Parameters Using Chemical Structure and Dose", venue: "ACS Fall 2023, Division of Chemical Information, American Chemical Society", note: "In person" }
+- { date: "2023-06-26", kind: "Oral presentation", title: "Machine Learning Models for Predicting Human In Vivo PK Parameters Using Chemical Structure and Dose", venue: "Industry Symposium on “AI in the Life Sciences”, b-it, University of Bonn, Germany", note: "In person" }
+- { date: "2021-06-07", kind: "Oral presentation", title: "Machine Learning Models for Predicting Human In Vivo PK Parameters Using Chemical Structure and Dose", venue: "19th International Workshop on (Q)SAR in Environmental and Health Sciences (QSAR 2021), ASCCT", note: "Virtual" }

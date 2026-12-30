@@ -1,0 +1,17 @@
+---
+layout: default
+title: Talks
+description: Selected invited lectures, workshops and oral presentations by Filip Miljković.
+---
+<p class="lead">Selected invited lectures, workshops and oral presentations. This list is not comprehensive.</p>
+{%- assign talks = site.data.talks | sort: "date" | reverse %}
+{%- assign by_year = talks | group_by_exp: "t", "t.date | slice: 0, 4" %}
+{%- for g in by_year %}
+<h2>{{ g.name }}</h2>
+{%- for t in g.items %}
+<div class="talk">
+  <span class="tag">{{ t.kind }}</span><strong>{{ t.title }}</strong>
+  <div class="meta">{{ t.venue }} · {{ t.date | date: "%-d %B %Y" }}{% if t.note %} · {{ t.note }}{% endif %}</div>
+</div>
+{%- endfor %}
+{%- endfor %}

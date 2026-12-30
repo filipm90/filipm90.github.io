@@ -1,84 +1,25 @@
 ---
 layout: default
+title: Contact
+description: Get in touch with Filip Miljković.
 ---
+{%- if site.formspree_id and site.formspree_id != "" %}
+<p class="lead">Send me a message using the form. It is delivered directly to my inbox.</p>
+<form class="contact" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST">
+  <div><label for="name">Name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
+  <div><label for="email">Your e-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+  <div><label for="message">Message</label><textarea id="message" name="message" rows="6" required></textarea></div>
+  <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="_subject" value="Message from filipm90.github.io">
+  <button class="btn primary" type="submit" data-goatcounter-click="contact-form-submit">Send message</button>
+</form>
+{%- else %}
+<p class="lead">Feel free to reach out through one of the profiles below.</p>
+{%- endif %}
 
-<!DOCTYPE html>
-<html lang="en-us">
-<head>
-
-<script src="https://kit.fontawesome.com/88028d41f5.js" crossorigin="anonymous"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<style>
-div {
-  text-align: justify;
-  text-justify: inter-word;
-}
-
-gap-10 {
-  width:100%;
-  height:10px;
-}
-  
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.topnav {
-  overflow: hidden;
-  background-color: #333;
-}
-
-.topnav a {
-  float: left;
-  color: #f2f2f2;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
-  font-size: 17px;
-}
-
-.topnav a:hover {
-  background-color: #ddd;
-  color: black;
-}
-
-.topnav a.active {
-  background-color: #a61717;
-  color: white;
-}
-</style>
-<body>
-
-<div class="topnav">
-  <a href="https://filipm90.github.io/index.html">Home</a>
-  <a href="https://filipm90.github.io/publications.html">Publications</a>
-  <a href="https://filipm90.github.io/teaching.html">Teaching</a>
-  <a href="https://filipm90.github.io/mentorship.html">Mentorship/Supervision</a>
-  <a href="https://filipm90.github.io/grants_courses.html">Grants/Courses</a>
-  <a href="cv.pdf">CV</a>
-  <a class="active" href="https://filipm90.github.io/contact.html">Contact</a>
-</div>
-  
-<div class="main-content">    
-
-<p></p>
-  
-<div class="gap-10"></div>	  
-  
-<p>Feel free to contact me using one of the following media:</p>
-  <p><i class="fas fa-envelope"></i> <a href="mailto:filipm90@yahoo.com?Subject=Message%20from%20filipm90.github.io" target="_top">E-mail</a></p>
-  <p><i class="fab fa-linkedin-in"></i> <a href="https://www.linkedin.com/in/fmiljkovic/">LinkedIn</a></p>
-  <p><i class="fab fa-researchgate"></i> <a href="https://www.researchgate.net/profile/Filip_Miljkovic">ResearchGate</a></p>
-  <p><i class="fa fa-coffee"></i> <a href="https://bsky.app/profile/filipmiljkovic.bsky.social">Bluesky</a></p>
-
-<div class="gap-10"></div>
-
-<p>You may also check my other science-related profiles:</p>
-  <p><i class="fas fa-atom"></i> <a href="https://scholar.google.com/citations?user=fhSElOkAAAAJ&hl=en">Google Scholar</a></p>
-  <p><i class="fab fa-orcid"></i> <a href="https://orcid.org/0000-0001-5365-505X">ORCID</a></p>
-
-</div>
-</body>
-</html>
+<h2>Profiles</h2>
+<ul>
+  {%- for l in site.data.links %}
+  <li><a href="{{ l.url }}" rel="me noopener" data-goatcounter-click="profile-{{ l.title | slugify }}">{{ l.title }}</a></li>
+  {%- endfor %}
+</ul>

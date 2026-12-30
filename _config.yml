@@ -1,5 +1,21 @@
 title: Filip Miljković
-description: PhD in Computational Life Sciences
-show_downloads: false
-google_analytics: UA-156706283-1
-theme: jekyll-theme-tactile
+tagline: Associate Principal Scientist · AstraZeneca R&D
+description: Personal website of Filip Miljković, PhD — computational chemistry, chemoinformatics and machine learning for drug discovery.
+url: "https://filipm90.github.io"
+baseurl: ""
+lang: en
+
+# Contact form (see contact.html). Create a free form at https://formspree.io
+# that forwards to your e-mail, then paste its ID here (the part after /f/).
+# While empty, the Contact page shows a plain e-mail link instead.
+formspree_id: "xeakdaey"
+
+# Only the files below are published; keep everything else out of the build.
+# Privacy-friendly, cookie-free analytics (https://www.goatcounter.com).
+# Value = your GoatCounter site code. Leave empty to switch tracking off.
+goatcounter: "filipm90"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

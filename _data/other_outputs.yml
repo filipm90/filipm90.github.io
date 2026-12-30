@@ -1,0 +1,11 @@
+# Non-article outputs shown below the article list on the Publications page.
+- title: "Book chapter"
+  items:
+    - "Pehrson, R.; Winiwarter, S.; Subramanian, V.; Mogemark, M.; <strong>Miljković, F.</strong> PKPD Modeling and In Silico Models. In <em>Comprehensive Medicinal Chemistry IV</em>; Rotella, D. P., Ward, S. E., Eds., Elsevier, <strong>2026</strong>, vol. 2, pp. 547–582. <a href=\"https://dx.doi.org/10.1016/B978-0-443-29808-0.00022-4\">[Link]</a>"
+- title: "Patents"
+  items:
+    - "WO2025104699A1 <a href=\"https://patents.google.com/patent/WO2025104699A1\">[Google Patents]</a>"
+    - "WO2025104697A1 <a href=\"https://patents.google.com/patent/WO2025104697A1\">[Google Patents]</a>"
+- title: "Doctoral thesis"
+  items:
+    - "<strong>Miljković, F.</strong> Chemoinformatics-Driven Approaches for Kinase Drug Discovery. Universitäts- und Landesbibliothek Bonn <strong>2020</strong>. <a href=\"http://hdl.handle.net/20.500.11811/8258\">[PDF]</a>"
