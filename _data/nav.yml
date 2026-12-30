@@ -1,0 +1,8 @@
+- { title: "Home", url: "/" }
+- { title: "Publications", url: "/publications.html" }
+- { title: "Talks", url: "/talks.html" }
+- { title: "Teaching", url: "/teaching.html" }
+- { title: "Mentorship", url: "/mentorship.html" }
+- { title: "Grants/Courses", url: "/grants_courses.html" }
+- { title: "CV", url: "/cv.pdf" }
+- { title: "Contact", url: "/contact.html" }
