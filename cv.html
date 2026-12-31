@@ -1,0 +1,46 @@
+---
+layout: default
+title: Curriculum Vitae
+description: Curriculum vitae of Filip Miljković, PhD — work experience, education and training. Download the full CV as PDF.
+---
+<p class="btns">
+  <a class="btn primary" href="{{ '/cv.pdf' | relative_url }}" download="CV_Miljkovic.pdf" data-goatcounter-click="cv-download-pdf">Download full CV (PDF)</a>
+  <button type="button" class="btn" data-print hidden>Print this page</button>
+</p>
+<p class="lead">Summary of the full CV. Publications, talks, teaching, mentorship and grants have their own pages: <a href="{{ '/publications.html' | relative_url }}">Publications</a>, <a href="{{ '/talks.html' | relative_url }}">Talks</a>, <a href="{{ '/teaching.html' | relative_url }}">Teaching</a>, <a href="{{ '/mentorship.html' | relative_url }}">Mentorship</a>, <a href="{{ '/grants_courses.html' | relative_url }}">Grants</a>.</p>
+
+<h2 id="experience">Work experience</h2>
+{%- for g in site.data.cv.experience %}
+<h3>{{ g.group }}</h3>
+<ul class="timeline">
+  {%- for i in g.items %}
+  <li><strong>{{ i.role }}</strong> <span class="dates">{{ i.dates }}</span><br>{{ i.org }}{% if i.note %}<br><span class="muted">{{ i.note }}</span>{% endif %}</li>
+  {%- endfor %}
+</ul>
+{%- endfor %}
+
+<h2 id="education">Education</h2>
+<ul class="timeline">
+  {%- for i in site.data.cv.education %}
+  <li><strong>{{ i.role }}</strong> <span class="dates">{{ i.dates }}</span><br>{{ i.org }}{% if i.note %}<br><span class="muted">{{ i.note }}</span>{% endif %}</li>
+  {%- endfor %}
+</ul>
+
+<h2 id="visits">International research visit</h2>
+<ul class="timeline">
+  {%- for i in site.data.cv.visits %}
+  <li><strong>{{ i.role }}</strong> <span class="dates">{{ i.dates }}</span><br>{{ i.org }}{% if i.note %}<br><span class="muted">{{ i.note }}</span>{% endif %}</li>
+  {%- endfor %}
+</ul>
+
+<h2 id="courses">Pedagogical courses</h2>
+<ul class="timeline">
+  {%- for i in site.data.cv.courses %}
+  <li><strong>{{ i.role }}</strong> <span class="dates">{{ i.dates }}</span><br>{{ i.org }}</li>
+  {%- endfor %}
+</ul>
+
+<h2 id="languages">Languages</h2>
+<ul>
+  {%- for l in site.data.cv.languages %}<li>{{ l }}</li>{% endfor %}
+</ul>

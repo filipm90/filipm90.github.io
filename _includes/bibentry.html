@@ -1,0 +1,19 @@
+{%- assign p = include.p -%}
+{%- assign ob = "{" -%}{%- assign cb = "}" -%}
+{%- assign au = p.authors | strip_html | remove: "*" | replace: "; ", " and " -%}
+{%- assign pg = p.pages | replace: "–", "-" | replace: "-", "--" -%}
+{%- assign doi = p.doi | remove: "https://doi.org/" -%}
+@article{{ ob }}{{ p.key | default: "pub" }},
+  author  = {{ ob }}{{ au }}{{ cb }},
+  title   = {{ ob }}{{ ob }}{{ p.title }}{{ cb }}{{ cb }},
+  journal = {{ ob }}{{ p.journal }}{{ cb }},
+  year    = {{ ob }}{{ p.year }}{{ cb }},
+{%- if p.volume %}
+  volume  = {{ ob }}{{ p.volume }}{{ cb }},{% endif %}
+{%- if pg != "" %}
+  pages   = {{ ob }}{{ pg }}{{ cb }},{% endif %}
+{%- if p.note %}
+  note    = {{ ob }}{{ p.note }}{{ cb }},{% endif %}
+{%- if doi != "" %}
+  doi     = {{ ob }}{{ doi }}{{ cb }},{% endif %}
+{{ cb }}

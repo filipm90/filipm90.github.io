@@ -1,20 +1,22 @@
 ---
 layout: default
 title: Publications
-description: Peer-reviewed articles, book chapter, patents, conference contributions, software and data sets by Filip Miljković.
+description: Peer-reviewed articles, book chapter, patents and doctoral thesis by Filip Miljković, with BibTeX export.
 ---
 <p class="lead">A list of research with my contribution. Source links lead to the publisher page or repository where more material can be found. If a link is outdated, please <a href="{{ '/contact.html' | relative_url }}">contact me</a> or search by author name. An asterisk (*) marks corresponding authorship. A <a href="https://scholar.google.com/citations?user=fhSElOkAAAAJ&hl=en">Google Scholar</a> profile and <a href="https://orcid.org/0000-0001-5365-505X">ORCID</a> record are also available.</p>
 
+<p class="btns"><a class="btn" href="{{ '/assets/miljkovic-publications.bib' | relative_url }}" download data-goatcounter-click="bibtex-download-all">Download all as BibTeX (.bib)</a></p>
+
 {%- assign by_year = site.data.publications | group_by: "year" | sort: "name" | reverse %}
 <h2 id="articles">Journal articles ({{ site.data.publications | size }})</h2>
-<div class="year-index" aria-label="Jump to year">
+<nav class="year-index" aria-label="Jump to year">
   {%- for g in by_year %}<a href="#y{{ g.name }}">{{ g.name }}</a>{% endfor %}
-</div>
+</nav>
 {%- for g in by_year %}
 <h3 id="y{{ g.name }}">{{ g.name }}</h3>
 <ul class="pubs">
   {%- for p in g.items %}
-  <li>{{ p.html }}</li>
+  {% include pub.html p=p bib=true %}
   {%- endfor %}
 </ul>
 {%- endfor %}

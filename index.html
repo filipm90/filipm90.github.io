@@ -3,7 +3,10 @@ layout: default
 description: Filip Miljković, PhD — Associate Principal Scientist at AstraZeneca; chemoinformatics and ML/AI for drug discovery, ADME/DMPK and molecular property prediction.
 ---
 <section class="hero">
-  <img src="{{ '/FM_img.JPG' | relative_url }}" alt="Portrait of Filip Miljković" width="180" height="180">
+  <picture>
+    <source type="image/webp" srcset="{{ '/assets/img/portrait-180.webp' | relative_url }} 1x, {{ '/assets/img/portrait-360.webp' | relative_url }} 2x">
+    <img src="{{ '/assets/img/portrait-180.jpg' | relative_url }}" srcset="{{ '/assets/img/portrait-180.jpg' | relative_url }} 1x, {{ '/assets/img/portrait-360.jpg' | relative_url }} 2x" alt="Portrait of Filip Miljković" width="180" height="180" fetchpriority="high" decoding="async">
+  </picture>
   <div>
     <h1>Filip Miljković, PhD</h1>
     <p class="role">Associate Principal Scientist, Biopharma Chemistry, Discovery Sciences<br>AstraZeneca R&amp;D, Gothenburg, Sweden<br>Visiting Researcher, Uppsala University</p>
@@ -28,7 +31,7 @@ description: Filip Miljković, PhD — Associate Principal Scientist at AstraZen
 <h2>Recent publications</h2>
 <ul class="pubs">
   {%- for p in site.data.publications limit:5 %}
-  <li>{{ p.html }}</li>
+  {% include pub.html p=p %}
   {%- endfor %}
 </ul>
 <p><a href="{{ '/publications.html' | relative_url }}">All publications →</a></p>

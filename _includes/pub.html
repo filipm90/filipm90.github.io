@@ -1,0 +1,8 @@
+{%- assign p = include.p -%}
+<li>{{ p.authors }} {{ p.title }}. <em>{{ p.journal }}</em> <strong>{{ p.year }}</strong>{% if p.volume %}, <em>{{ p.volume }}</em>{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}{% if p.note %}, {{ p.note }}{% endif %}.
+  {%- if p.doi %} <a href="{{ p.doi }}">[PDF]</a>{% endif %}
+  {%- if p.links %} {{ p.links }}{% endif %}
+  {%- if include.bib %}
+  {%- capture bibtext %}{% include bibentry.html p=p %}{% endcapture %}
+  <button type="button" class="bibbtn" hidden data-bib="{{ bibtext | strip | escape }}" data-goatcounter-click="bibtex-copy">[BibTeX]</button>
+  {%- endif %}</li>

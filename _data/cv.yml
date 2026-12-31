@@ -1,0 +1,26 @@
+# Content of the HTML CV page (cv.html). Keep in sync with cv.pdf.
+experience:
+  - group: Industry
+    items:
+      - { role: "Associate Principal Scientist", dates: "Oct 2024 – present", org: "Biopharma Chemistry, Discovery Sciences, AstraZeneca R&D, Gothenburg, Sweden", note: "Promoted; change of department name" }
+      - { role: "AI Scientist", dates: "Jul 2022 – Sep 2024", org: "Medicinal Chemistry, Early Cardiovascular, Renal and Metabolism (CVRM), AstraZeneca R&D, Gothenburg, Sweden" }
+      - { role: "Senior Data Scientist", dates: "Feb 2020 – Jun 2022", org: "Imaging and Data Analytics, Clinical Pharmacology & Safety Sciences, AstraZeneca R&D, Gothenburg, Sweden" }
+  - group: Academia
+    items:
+      - { role: "Visiting Researcher", dates: "Jan 2025 – present", org: "Pharmaceutical Bioinformatics, Department of Pharmaceutical Biosciences, Uppsala University, Sweden" }
+      - { role: "Affiliate Scientist", dates: "Jan 2021 – Apr 2026", org: "Department of Life Science Informatics, b-it, LIMES Program Unit Chemical Biology and Medicinal Chemistry, University of Bonn, Germany" }
+  - group: Other
+    items:
+      - { role: "Pharmacy Apprentice (Professional Pharmaceutical Practice)", dates: "Oct 2014 – Oct 2015", org: "ZUA Farmakop, Niš, Serbia", note: "Prerequisite for the state exam: Licensed Pharmacist (Nov 2015)" }
+education:
+  - { role: "PhD (Dr. rer. nat.) in Computational Life Sciences", dates: "Jun 2016 – Dec 2019", org: "Department of Life Science Informatics, b-it, LIMES Program Unit Chemical Biology and Medicinal Chemistry, University of Bonn, Germany", note: "Thesis: Chemoinformatics-Driven Approaches for Kinase Drug Discovery. Supervisor: Prof. Dr. Jürgen Bajorath. Grade: 0.7 (magna cum laude)" }
+  - { role: "Master’s degree in Pharmacy (MPharm, integrated studies)", dates: "Oct 2009 – Sep 2014", org: "Department of Pharmacy, Faculty of Medicine, University of Niš, Serbia", note: "Thesis: An Overview of Dipeptidyl Peptidase-IV Inhibitors. Supervisor: Prof. Dr. Andrija Šmelcerović. Grade: 9.58/10.00 (with distinction)" }
+visits:
+  - { role: "IPSF Student Exchange Program", dates: "Jul – Aug 2013", org: "Department of Analytical Chemistry, Medical University of Gdańsk, Poland", note: "Quality consistency evaluation of Melissa officinalis L. samples using HPLC fingerprints. Supervisor: dr hab. n. farm. Agnieszka Viapiana" }
+courses:
+  - { role: "Academic Teacher Training Course (7.5 ECTS)", dates: "Oct – Dec 2025", org: "Uppsala University, Sweden" }
+languages:
+  - "Serbian (native)"
+  - "English (full professional proficiency; TOEFL 109/120)"
+  - "Swedish (advanced working proficiency; SAS 3/C)"
+  - "German (elementary)"
