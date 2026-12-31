@@ -23,7 +23,8 @@
   }
 }
 * { box-sizing: border-box; }
-html { font-size: 17px; scroll-behavior: smooth; }
+html { font-size: 17px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.65; }
 .wrap { max-width: 800px; margin: 0 auto; padding: 0 1.25rem; }
 a { color: var(--link); text-underline-offset: 2px; }
@@ -64,7 +65,7 @@ li { margin: .4rem 0; }
 
 /* hero */
 .hero { display: flex; gap: 2rem; align-items: center; margin-bottom: 1.5rem; }
-.hero img { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 4px solid var(--card); box-shadow: 0 0 0 2px var(--accent); flex: none; }
+.hero img, .hero picture img { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 4px solid var(--card); box-shadow: 0 0 0 2px var(--accent); flex: none; }
 .hero h1 { font-size: 2.2rem; margin: 0 0 .2rem; }
 .hero .role { margin: 0 0 .8rem; color: var(--muted); }
 .btns { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -99,8 +100,18 @@ form.contact input, form.contact textarea { width: 100%; padding: .55rem .7rem; 
 form.contact button { justify-self: start; cursor: pointer; font: inherit; }
 .hp { position: absolute; left: -9999px; }
 
+/* BibTeX button, CV timeline */
+.bibbtn { font: inherit; font-size: .85rem; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.bibbtn:hover { color: var(--accent); }
+.muted { color: var(--muted); font-size: .9rem; }
+.timeline { list-style: none; padding: 0; border-left: 2px solid var(--line); margin-left: .3rem; }
+.timeline li { padding: .1rem 0 .1rem 1rem; margin: .8rem 0; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -.42rem; top: .55rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); }
+.dates { display: inline-block; margin-left: .4rem; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.btns { margin: 1rem 0; }
+[hidden] { display: none !important; }
+
 /* footer */
 .site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; font-size: .85rem; color: var(--muted); }
 .site-footer p { margin: .3rem 0; }
-.site-footer .small { opacity: .8; }
-@media print { .site-header, .site-footer .links { display: none; } }
+@media print { .site-header, .site-footer .links, .btns, .skip { display: none !important; } a { color: inherit; } main { padding-top: 0; } }
