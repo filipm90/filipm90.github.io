@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- assign page_title = page.title | default: site.title %}
-  <title>{% if page.title and page.url != '/' %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {%- if page.seo_title %}{% assign page_title = page.seo_title %}
+  {%- elsif page.title and page.url != '/' %}{% assign page_title = page.title | append: ' · ' | append: site.title | append: ', PhD' %}
+  {%- else %}{% assign page_title = site.title %}{% endif %}
+  <title>{{ page_title }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
   <meta name="author" content="Filip Miljković">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -12,11 +14,15 @@
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ page.description | default: site.description }}">
   <meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+  {%- if page.url == '/' %}
+  <meta property="profile:first_name" content="Filip">
+  <meta property="profile:last_name" content="Miljković">
+  {%- endif %}
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ '/assets/img/og-card.jpg' | absolute_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Filip Miljković, PhD — Associate Principal Scientist, AstraZeneca">
+  <meta property="og:image:alt" content="Filip Miljković, PhD — Associate Principal Scientist, AstraZeneca; Visiting Researcher, Uppsala University">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ page.description | default: site.description }}">
@@ -33,19 +39,42 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Filip Miljković",
+    "alternateName": ["Filip Miljkovic", "Filip Miljković, PhD"],
+    "givenName": "Filip",
+    "familyName": "Miljković",
     "honorificPrefix": "Dr.",
+    "honorificSuffix": "PhD",
+    "identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0001-5365-505X" },
     "url": {{ site.url | append: '/' | jsonify }},
+    "mainEntityOfPage": {{ site.url | append: '/' | jsonify }},
     "image": {{ '/assets/img/portrait-360.jpg' | absolute_url | jsonify }},
-    "jobTitle": "Associate Principal Scientist",
+    "jobTitle": ["Associate Principal Scientist", "Visiting Researcher"],
     "worksFor": { "@type": "Organization", "name": "AstraZeneca R&D" },
     "affiliation": [{ "@type": "CollegeOrUniversity", "name": "Uppsala University" }],
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "University of Bonn" },
       { "@type": "CollegeOrUniversity", "name": "University of Niš" }
     ],
-    "knowsAbout": ["Chemoinformatics", "Machine learning", "Drug discovery", "ADME", "Pharmacokinetics", "PROTACs"],
+    "knowsAbout": ["Cheminformatics", "Chemoinformatics", "Computational chemistry", "Medicinal chemistry", "Machine learning", "Artificial intelligence", "Drug discovery", "ADME", "DMPK", "Pharmacokinetics", "Metabolite prediction", "Kinase drug discovery", "PROTACs"],
     "sameAs": [{% for l in site.data.links %}{{ l.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
   }
+  </script>
+  {%- endif %}
+  {%- if page.url == '/publications.html' %}
+  <script type="application/ld+json">
+  [{% for p in site.data.publications %}
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": {{ p.title | jsonify }},
+      "author": [{% assign names = p.authors | strip_html | remove: '*' | split: '; ' %}{% for n in names %}{ "@type": "Person", "name": {{ n | strip | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "datePublished": "{{ p.year }}",
+      "isPartOf": { "@type": "Periodical", "name": {{ p.journal | jsonify }} }{% if p.volume %},
+      "volumeNumber": {{ p.volume | jsonify }}{% endif %}{% if p.pages %},
+      "pagination": {{ p.pages | jsonify }}{% endif %}{% if p.doi %},
+      "sameAs": {{ p.doi | jsonify }}{% endif %}
+    }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
   </script>
   {%- endif %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
