@@ -4,8 +4,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in site.pages %}
   {%- unless p.url contains '.xml' or p.url contains '.txt' or p.url contains '.bib' or p.url contains '404' %}
-  <url><loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+  <url><loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc></url>
   {%- endunless %}
 {%- endfor %}
-  <url><loc>{{ '/cv.pdf' | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+  <url><loc>{{ '/cv.pdf' | absolute_url }}</loc></url>
 </urlset>
